@@ -14,13 +14,13 @@ vec4 view_transform(const vec4& world_pos, const mat4& view) {
     return view * world_pos;
 }
 
-//part 3 : projection transform
+//part 3: projection transform
 vec4 projection_transform(const vec4& view_pos, const mat4& projection) {
     return projection * view_pos;
 }
 
 //part 4: perspective divide
-vec3 perspective_divide(const vec4& clip_pos)  {
+vec3 perspective_divide(const vec4& clip_pos) {
     if(clip_pos.w == 0) return vec3(clip_pos.x, clip_pos.y, clip_pos.z); //avoid division by zero
     return vec3(clip_pos.x/clip_pos.w, clip_pos.y/clip_pos.w, clip_pos.z/clip_pos.w);
 }
@@ -83,7 +83,9 @@ static bool inside(double value, const vec3& a, const vec3& b) {
     return b.y>a.y || (a.y==b.y && b.x<a.x);
 }
 
-static void draw_triangle(FrameBuffer& fb, const vec3& a, const vec3& b, const vec3& c, const uint8_t* color) {
+static void draw_triangle(
+    FrameBuffer& fb, const vec3& a, const vec3& b, const vec3& c, const uint8_t* color
+) {
     //backface culling after flipping the y-axis
     double area = edge(a, b, c.x, c.y);
     if(area<=0) return;
@@ -118,11 +120,13 @@ void render_pipeline(FrameBuffer& fb, const mat4& model, const mat4& view, const
         { 56, 110, 161}, {255, 213, 133}, {173,  87, 116}
     };
 
+    //transform each shared vertex once
     vec4 clip[8];
     for(int i=0; i<8; i++) {
         vec4 world_pos = model_transform(cube_vertices[i], model);
         vec4 view_pos = view_transform(world_pos, view);
         clip[i] = projection_transform(view_pos, projection);
+
         const vec4& p = clip[i];
         if(!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z) || !std::isfinite(p.w)) return;
     }

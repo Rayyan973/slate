@@ -6,7 +6,7 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 
-FrameBuffer::FrameBuffer(int w, int h): width(w), height(h) {
+FrameBuffer::FrameBuffer(int w, int h) : width(w), height(h) {
     //stb uses signed ints for row filter scores and compressed buffer sizes
     if(w<=0 || h<=0 || w>INT_MAX/(3*128) || w>INT_MAX/8/h) {
         throw std::invalid_argument("invalid framebuffer dimensions");

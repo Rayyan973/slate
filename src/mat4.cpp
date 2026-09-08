@@ -22,9 +22,9 @@ mat4 mat4::operator*(const mat4& o) const {
     for(int i=0; i<4; i++) {
         for(int j=0; j<4; j++) {
             r.m[i][j] = (
-                m[i][0] * o.m[0][j] + 
-                m[i][1] * o.m[1][j] + 
-                m[i][2] * o.m[2][j] + 
+                m[i][0] * o.m[0][j] +
+                m[i][1] * o.m[1][j] +
+                m[i][2] * o.m[2][j] +
                 m[i][3] * o.m[3][j]
             );
         }

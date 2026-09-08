@@ -7,7 +7,7 @@ struct mat4 {
 
     static mat4 identity();
     mat4 operator*(const mat4& o) const;
-    vec4 operator*(const vec4& v) const; 
+    vec4 operator*(const vec4& v) const;
 };
 
 mat4 perspective(float fov_rad, float aspect, float n, float f);
