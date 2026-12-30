@@ -1,4 +1,4 @@
-# slate_actual
+# slate
 
 A CPU rasterizer that renders one indexed cube to an 800×600 RGB PNG.
 The demo uses a perspective camera and a flat color per face. The default
@@ -7,14 +7,9 @@ view shows a teal front, orange right side and gold top on a dark background.
 ## Build and run
 
 Use GNU Make and a C++17 compiler. The PNG writer is bundled in
-`src/stb_image_write.h` with its original license. No window, GPU or
-external assets are needed.
+`src/stb_image_write.h`
 
-On Ubuntu, install the build tools and Python 3 for the CLI tests if needed.
-
-```sh
-sudo apt install build-essential python3
-```
+requires build tools
 
 From the project root, run
 
